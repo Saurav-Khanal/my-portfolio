@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-white font-body;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f14;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff7a45;
+  border-radius: 8px;
+}
+
+.section-heading {
+  @apply font-display text-3xl md:text-4xl font-bold mb-10 relative inline-block;
+}
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff7a45, #39d0d8);
+  border-radius: 4px;
+}
