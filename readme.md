@@ -1,69 +1,45 @@
+# Saurav Khanal — Developer Portfolio
 
+Personal portfolio website for **Saurav Khanal**, a student developer from Nepal focused on full-stack development with React, Node.js, Express, and MongoDB.
 
-Readme · MD
-# 🚀 Saurav Khanal — Developer Portfolio
- 
-A personal portfolio website showcasing my projects, skills, and journey as a self-taught developer. Built with a strong focus on smooth animations, clean design, and full responsiveness across devices.
- 
-🔗 **Live Site:** [saurav.codes](https://saurav.codes) <!-- update with your actual domain -->
- 
-![Portfolio Preview](./public/preview.png) <!-- optional: add a screenshot here -->
- 
-## ✨ Features
- 
-- Smooth scroll-based animations powered by Framer Motion
-- Fully responsive design (mobile, tablet, desktop)
-- Animated skill bars and interactive project cards
-- Working contact form (integrated with Formspree)
-- Clean, modern UI with a dark theme
-## 🛠️ Built With
- 
-- [React](https://react.dev/) — UI library
-- [Vite](https://vitejs.dev/) — build tool & dev server
-- [Tailwind CSS](https://tailwindcss.com/) — utility-first styling
-- [Framer Motion](https://www.framer.com/motion/) — animations
-- [React Icons](https://react-icons.github.io/react-icons/) — icon library
+🔗 **Live Site:** [khanal-saurav.com.np](https://khanal-saurav.com.np)
+
+## Features
+
+- **Clean, editorial dark UI** with a single cyan accent (`#39d0d8`) and restrained motion
+- **Interactive particle background** that responds subtly to scrolling (respects `prefers-reduced-motion`)
+- **Scroll-spy navigation** with active-link highlighting and smooth anchor scrolling
+- **Accessible & responsive** — keyboard navigation, skip link, ARIA labels, mobile menu with Escape-close, and layouts tuned for phones, tablets, and desktop
+- **Honest project showcase** — uniform 2-column grid, completed vs. in-progress status pills, real screenshots or monogram fallbacks, and no fake links
+- **Grouped skills** (Frontend, Backend, Database, Currently Learning) without fake percentage bars
+- **Working contact form** integrated with Formspree (loading, success, and error states)
+- **SEO & social metadata** — canonical URL, Open Graph, Twitter card, theme color, and SVG favicon
+
+## Tech Stack
+
+- [React 18](https://react.dev/) — UI library
+- [Vite 5](https://vitejs.dev/) — build tool and dev server
+- [Tailwind CSS 3](https://tailwindcss.com/) — utility-first styling
+- [Framer Motion 11](https://www.framer.com/motion/) — entrance and UI animations
+- [React Icons 5](https://react-icons.github.io/react-icons/) — icon library
 - [Formspree](https://formspree.io/) — contact form handling
-## 📂 Project Structure
- 
-```
-src/
-├── assets/         # images and static assets
-├── components/     # reusable UI components (Navbar, Footer)
-├── pages/          # main page sections (Home, About, Skills, Projects, Education, Contact)
-├── App.jsx         # root component
-├── main.jsx        # entry point
-└── index.css       # global styles
-```
- 
-## 🚀 Getting Started
- 
-Clone the repo and install dependencies:
- 
-```bash
-git clone https://github.com/Saurav-Khanal/my-portfolio.git
-cd my-portfolio
-npm install
-```
- 
-Run the development server:
- 
-```bash
-npm run dev
-```
- 
-Build for production:
- 
-```bash
-npm run build
-```
- 
-## 📬 Contact
- 
-- **Email:** khanalsaurav29@gmail.com
-- **GitHub:** [@Saurav-Khanal](https://github.com/Saurav-Khanal)
-- **LinkedIn:** [Saurav Khanal](https://www.linkedin.com/in/saurav-khanal-22156537a/)
----
- 
-⭐ If you like this project, feel free to give it a star!
- 
+
+## Project Structure
+
+```text
+my-portfolio-main/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── assets/            # images and static assets
+│   ├── components/        # Navbar, Footer, BackgroundCanvas, Reveal, ProjectCard, etc.
+│   ├── data/
+│   │   └── projects.js    # single source of truth for project cards
+│   ├── pages/             # Home, About, Skills, Projects, Education, Contact
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── package.json
+├── tailwind.config.js
+└── vite.config.js
