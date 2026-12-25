@@ -1,6 +1,12 @@
-import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
-import IconLink from '../components/IconLink';
-import Reveal from '../components/Reveal';
+import {
+  FiArrowRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+} from "react-icons/fi";
+import IconLink from "../components/IconLink";
+import Reveal from "../components/Reveal";
 
 export default function Home() {
   return (
@@ -30,8 +36,8 @@ export default function Home() {
         <Reveal delay={0.18}>
           <p className="mt-6 text-muted leading-relaxed max-w-xl">
             I build practical web applications with React on the frontend and
-            Node.js, Express, and MongoDB on the backend. Currently in Class
-            12, learning by shipping real projects.
+            Node.js, Express, and MongoDB on the backend. Currently in Class 12,
+            learning by shipping real projects.
           </p>
         </Reveal>
 
@@ -51,17 +57,17 @@ export default function Home() {
             >
               Get in Touch
             </a>
-            {/* D2d — Résumé button disabled until a file/URL is supplied */}
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              title="Résumé coming soon"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-border text-muted opacity-60 cursor-not-allowed"
+
+            {/* Résumé button */}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-accent2 text-accent2 hover:bg-accent2/10 transition-colors"
             >
               <FiDownload className="w-4 h-4" />
               Résumé
-            </button>
+            </a>
           </div>
         </Reveal>
 
