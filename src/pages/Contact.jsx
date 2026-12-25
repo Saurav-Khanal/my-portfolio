@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiPhone, FiGithub, FiLinkedin } from 'react-icons/fi';
+import SectionHeading from '../components/SectionHeading';
+import IconLink from '../components/IconLink';
+import Reveal from '../components/Reveal';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/mvkoqklp';
 
@@ -33,100 +35,135 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 max-w-6xl mx-auto">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="section-heading"
-      >
-        Get In Touch
-      </motion.h2>
+    <section id="contact" className="py-24 md:py-32 px-6 max-w-6xl mx-auto">
+      <SectionHeading eyebrow="Contact" title="Get in touch" />
 
-      <div className="grid md:grid-cols-2 gap-12 mt-8">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="text-muted mb-8">
-            Have a project in mind or just want to say hi? Feel free to reach out —
-            I'm always open to new opportunities and conversations.
+      <div className="grid md:grid-cols-2 gap-10 md:gap-14">
+        {/* Left — details */}
+        <Reveal>
+          <p className="text-muted leading-relaxed max-w-md">
+            Have a project idea, a question, or just want to say hello? Send a
+            message below or reach me directly — I'm open to collaboration and
+            learning opportunities.
           </p>
 
-          <div className="space-y-5">
-            <div className="flex items-center gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-accent">
-                <FiMail />
+          <ul className="mt-8 space-y-4">
+            <li className="flex items-center gap-3">
+              <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-surface text-accent2">
+                <FiMail className="w-4 h-4" />
               </span>
-              <span className="text-sm text-muted">khanalsaurav29@gmail.com</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-accent">
-                <FiPhone />
+              <a
+                href="mailto:khanalsaurav29@gmail.com"
+                className="text-sm text-muted hover:text-accent2 transition-colors"
+              >
+                khanalsaurav29@gmail.com
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-surface text-accent2">
+                <FiPhone className="w-4 h-4" />
               </span>
-              <span className="text-sm text-muted">9766275737</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-accent">
-                <FiMapPin />
+              <a
+                href="tel:+9779766275737"
+                className="text-sm text-muted hover:text-accent2 transition-colors"
+              >
+                +977 9766275737
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-surface text-accent2">
+                <FiMapPin className="w-4 h-4" />
               </span>
-              <span className="text-sm text-muted">Rupendehi, Sainamaina</span>
-            </div>
+              <span className="text-sm text-muted">
+                Sainamaina, Rupandehi, Nepal
+              </span>
+            </li>
+          </ul>
+
+          {/* Socials */}
+          <div className="mt-8 flex items-center gap-2 -ml-2">
+            <IconLink href="https://github.com/Saurav-Khanal" label="GitHub profile">
+              <FiGithub className="w-4 h-4" />
+            </IconLink>
+            <IconLink
+              href="https://www.linkedin.com/in/saurav-khanal-22156537a/"
+              label="LinkedIn profile"
+            >
+              <FiLinkedin className="w-4 h-4" />
+            </IconLink>
           </div>
-        </motion.div>
+        </Reveal>
 
-        <motion.form
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="space-y-4"
-          onSubmit={handleSubmit}
-        >
-          <input
-            type="text"
-            name="name"
-            placeholder="Your Name"
-            required
-            className="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent transition-colors"
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            required
-            className="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent transition-colors"
-          />
-          <textarea
-            name="message"
-            placeholder="Your Message"
-            rows={5}
-            required
-            className="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
-          />
+        {/* Right — form */}
+        <Reveal delay={0.08}>
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate={false}>
+            <div>
+              <label htmlFor="contact-name" className="sr-only">
+                Your name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+                autoComplete="name"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted focus:outline-none focus:border-accent2 transition-colors"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="w-full bg-accent text-base font-semibold py-3 rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60"
-          >
-            {status === 'sending' ? 'Sending...' : 'Send Message'}
-          </button>
+            <div>
+              <label htmlFor="contact-email" className="sr-only">
+                Your email
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+                autoComplete="email"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted focus:outline-none focus:border-accent2 transition-colors"
+              />
+            </div>
 
-          {status === 'success' && (
-            <p className="text-accent2 text-sm text-center">
-              Message sent successfully! I'll get back to you soon.
-            </p>
-          )}
-          {status === 'error' && (
-            <p className="text-red-400 text-sm text-center">
-              Something went wrong. Please try again or email me directly.
-            </p>
-          )}
-        </motion.form>
+            <div>
+              <label htmlFor="contact-message" className="sr-only">
+                Your message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Your Message"
+                rows={5}
+                required
+                className="w-full bg-surface border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted focus:outline-none focus:border-accent2 transition-colors resize-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="w-full bg-accent2 text-base font-semibold py-3 rounded-lg hover:bg-accent2/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent2 focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+            >
+              {status === 'sending' ? 'Sending…' : 'Send Message'}
+            </button>
+
+            {/* Status region — announced by screen readers */}
+            <div aria-live="polite" role="status" className="min-h-[1.25rem]">
+              {status === 'success' && (
+                <p className="text-accent2 text-sm text-center">
+                  Message sent successfully. I'll get back to you soon.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="text-red-400 text-sm text-center">
+                  Something went wrong. Please try again or email me directly.
+                </p>
+              )}
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

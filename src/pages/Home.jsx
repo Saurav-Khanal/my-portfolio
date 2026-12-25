@@ -1,93 +1,95 @@
-import { motion } from 'framer-motion';
-import { FiArrowDown, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import IconLink from '../components/IconLink';
+import Reveal from '../components/Reveal';
 
 export default function Home() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden px-6"
+      className="relative min-h-screen flex items-center px-6 pt-28 pb-16 md:pt-32"
     >
-      {/* background glow blobs */}
-      <div className="absolute -top-24 -left-24 w-72 h-72 bg-accent/30 rounded-full blur-3xl animate-glow" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent2/20 rounded-full blur-3xl animate-glow" />
+      <div className="max-w-3xl mx-auto w-full">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent2">
+            Student Developer · Nepal
+          </p>
+        </Reveal>
 
-      <div className="relative z-10 max-w-4xl text-center">
-        <motion.p
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-accent2 font-medium tracking-widest uppercase text-sm mb-4"
-        >
-          Welcome to my portfolio
-        </motion.p>
+        <Reveal delay={0.06}>
+          <h1 className="mt-5 font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
+            Saurav Khanal
+          </h1>
+        </Reveal>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display text-4xl md:text-6xl font-extrabold leading-tight"
-        >
-          Hi, I'm <span className="text-accent">Saurav Khanal</span>
-          <br />
-          Web developer
-        </motion.h1>
+        <Reveal delay={0.12}>
+          <p className="mt-4 font-display text-xl md:text-2xl font-semibold text-muted">
+            Full-Stack Developer
+          </p>
+        </Reveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-6 text-muted max-w-xl mx-auto text-lg"
-        >
-          I build clean, fast, and responsive web applications — turning ideas into
-          real products, one line of code at a time.
-        </motion.p>
+        <Reveal delay={0.18}>
+          <p className="mt-6 text-muted leading-relaxed max-w-xl">
+            I build practical web applications with React on the frontend and
+            Node.js, Express, and MongoDB on the backend. Currently in Class
+            12, learning by shipping real projects.
+          </p>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-10 flex items-center justify-center gap-5"
-        >
-          <a
-            href="#projects"
-            className="px-6 py-3 rounded-full bg-accent text-base font-semibold hover:bg-accent/90 transition-colors"
-          >
-            View My Work
-          </a>
-          <a
-            href="#contact"
-            className="px-6 py-3 rounded-full border border-white/20 hover:border-accent2 hover:text-accent2 transition-colors"
-          >
-            Contact Me
-          </a>
-        </motion.div>
+        {/* Buttons */}
+        <Reveal delay={0.24}>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent2 text-base font-semibold hover:bg-accent2/90 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent2 focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+            >
+              View Projects
+              <FiArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-border text-white hover:border-accent2 hover:text-accent2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent2 focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+            >
+              Get in Touch
+            </a>
+            {/* D2d — Résumé button disabled until a file/URL is supplied */}
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Résumé coming soon"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-border text-muted opacity-60 cursor-not-allowed"
+            >
+              <FiDownload className="w-4 h-4" />
+              Résumé
+            </button>
+          </div>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-10 flex items-center justify-center gap-6 text-2xl text-muted"
-        >
-          <a href="https://github.com/Saurav-Khanal" target="_blank" rel="noreferrer" className="hover:text-accent2 transition-colors">
-  <FiGithub />
-</a>
-<a href="https://www.linkedin.com/in/saurav-khanal-22156537a/" target="_blank" rel="noreferrer" className="hover:text-accent2 transition-colors">
-  <FiLinkedin />
-</a>
-<a href="mailto:khanalsaurav29@gmail.com" className="hover:text-accent2 transition-colors">
-  <FiMail />
-</a>
-        </motion.div>
+        {/* Socials */}
+        <Reveal delay={0.3}>
+          <div className="mt-8 flex items-center gap-2 -ml-2">
+            <IconLink
+              href="https://github.com/Saurav-Khanal"
+              label="GitHub profile"
+            >
+              <FiGithub className="w-4 h-4" />
+            </IconLink>
+            <IconLink
+              href="https://www.linkedin.com/in/saurav-khanal-22156537a/"
+              label="LinkedIn profile"
+            >
+              <FiLinkedin className="w-4 h-4" />
+            </IconLink>
+            <IconLink
+              href="mailto:khanalsaurav29@gmail.com"
+              label="Send email"
+              external={false}
+            >
+              <FiMail className="w-4 h-4" />
+            </IconLink>
+          </div>
+        </Reveal>
       </div>
-
-      <motion.a
-        href="#about"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-2xl text-muted hover:text-accent2"
-      >
-        <FiArrowDown />
-      </motion.a>
     </section>
   );
 }

@@ -1,60 +1,59 @@
-import { motion } from 'framer-motion';
-import myphoto from '../assets/myphoto.png';
-const stats = [
-  { label: 'Years Learning', value: '1+' },
-  { label: 'Projects Built', value: '15+' },
-  { label: 'Technologies', value: '6+' },
-];
+import SectionHeading from '../components/SectionHeading';
+import Reveal from '../components/Reveal';
 
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6 max-w-6xl mx-auto">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="section-heading"
-      >
-        About Me
-      </motion.h2>
+    <section id="about" className="py-24 md:py-32 px-6 max-w-6xl mx-auto">
+      <div className="max-w-2xl">
+        <SectionHeading eyebrow="About" title="A bit about me" />
 
-      <div className="grid md:grid-cols-2 gap-12 items-center mt-8">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative w-full aspect-square max-w-sm mx-auto rounded-2xl bg-surface border border-white/10 flex items-center justify-center overflow-hidden"
-        >
-          <img src={myphoto} alt="Saurav Khanal" className="w-full h-full object-cover" />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <Reveal>
           <p className="text-muted leading-relaxed">
-            I'm a self-taught developer who loves turning ideas into real, working websites. What excites me most is problem-solving — figuring out how to make a website not just look good, but actually function smoothly and feel great to use. Whether it's fixing a tricky bug, improving performance, or adding a small animation that makes an interface feel alive, I genuinely enjoy the process of making things better, one detail at a time.
+            I'm a self-taught developer who enjoys turning ideas into working
+            websites. What I like most is problem-solving — making an
+            interface feel smooth, fixing a tricky bug, or improving
+            performance one detail at a time.
           </p>
-          <p className="text-muted leading-relaxed mt-4">
-            My coding journey started in 11th grade, where I began with C programming along with HTML and CSS. By 12th grade, I moved into JavaScript and started exploring it more deeply, which eventually led me to React. Since then, I've been building real projects to sharpen my skills, and I'm currently learning Node.js and Express to strengthen my backend development. I'm not actively job-hunting right now — I'm focused purely on learning and building — but as I grow and pick up more skills, I plan to keep updating this portfolio to reflect where I am.
-          </p>
+        </Reveal>
 
-          <div className="grid grid-cols-3 gap-4 mt-8">
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="text-center bg-surface border border-white/10 rounded-xl py-4"
-              >
-                <p className="text-2xl font-bold text-accent">{s.value}</p>
-                <p className="text-xs text-muted mt-1">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+        <Reveal delay={0.08}>
+          <p className="text-muted leading-relaxed mt-4">
+            I started with C, HTML, and CSS in 11th grade, moved into
+            JavaScript in 12th, and from there into React. Right now I'm
+            focused on the backend — learning Node.js, Express, and MongoDB —
+            and I'm building projects to put that into practice.
+          </p>
+        </Reveal>
+
+        {/* Fact row */}
+        <Reveal delay={0.16}>
+          <dl className="mt-8 pt-6 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-accent2">
+                Based in
+              </dt>
+              <dd className="mt-1 text-sm text-white">
+                Sainamaina, Rupandehi, Nepal
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-accent2">
+                Studying
+              </dt>
+              <dd className="mt-1 text-sm text-white">
+                Class 12 — Management, Math & CS
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-accent2">
+                Focus
+              </dt>
+              <dd className="mt-1 text-sm text-white">
+                Full-stack, backend-leaning
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
       </div>
     </section>
   );
