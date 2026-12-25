@@ -6,13 +6,16 @@ export default {
       colors: {
         base: '#0b0f14',
         surface: '#121821',
-        accent: '#ff7a45',
-        accent2: '#39d0d8',
+        'surface-2': '#1a2230',
+        border: 'rgba(255, 255, 255, 0.08)',
+        accent: '#ff7a45',   // retained, unused
+        accent2: '#39d0d8',  // active accent
         muted: '#8b98a5',
       },
       fontFamily: {
         display: ['"Poppins"', 'sans-serif'],
         body: ['"Inter"', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       keyframes: {
         floaty: {
